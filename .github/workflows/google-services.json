@@ -4,7 +4,7 @@
     "project_id": "gen-lang-client-0392022428",
     "storage_bucket": "gen-lang-client-0392022428.firebasestorage.app"
   },
-  "العميل": [
+  "client": [
     {
       "client_info": {
         "mobilesdk_app_id": "1:756733991775:android:2b1bef8715f4de611ff4ea",
@@ -13,14 +13,6 @@
         }
       },
       "oauth_client": [
-        {
-          "client_id": "756733991775-89oe0g2cug3jcmh24be90jlj6niccmp1.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.haideralsaadi.admin",
-            "certificate_hash": "471a4c8c46a73701ea7f4c790d65fa6466a3159d"
-          }
-        },
         {
           "client_id": "756733991775-dc3bkhogt9njstco3t6ggcd870ickm1n.apps.googleusercontent.com",
           "client_type": 1,
@@ -39,7 +31,7 @@
           "current_key": "AIzaSyAnvtK3QzZvExVAEwQtSE5vEEKWXoRe32s"
         }
       ],
-      "الخدمات": {
+      "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
@@ -67,22 +59,6 @@
           }
         },
         {
-          "client_id": "756733991775-ghnm442im4np7q71pcii5hfrrjdkqbpf.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.halairaq.user",
-            "certificate_hash": "471a4c8c46a73701ea7f4c790d65fa6466a3159d"
-          }
-        },
-        {
-          "client_id": "756733991775-ib6du1jv400b1mj920b1m5qfflhae9qu.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.halairaq.user",
-            "certificate_hash": "65f81733a0ec6e2cf4e5d568efc4e745d5701cb0"
-          }
-        },
-        {
           "client_id": "756733991775-ouuit925fsu9b8gl0b9uu1t9q1808l6u.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -92,7 +68,7 @@
           "current_key": "AIzaSyAnvtK3QzZvExVAEwQtSE5vEEKWXoRe32s"
         }
       ],
-      "الخدمات": {
+      "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
