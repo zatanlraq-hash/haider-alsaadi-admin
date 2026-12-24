@@ -55,11 +55,15 @@ jobs:
             echo "Copied google-services.json successfully."
           fi
 
-      - name: Fix Firestore Database Name
+      - name: Debug Firestore Code
         run: |
           APP_DIR="${{ steps.detect.outputs.app_dir }}"
+          echo "=== Firestore getInstance ==="
+          grep -rn "Firestore" "$APP_DIR/app/src" || true
+          echo "=== Vouchers query ==="
+          grep -rn "vouchers" "$APP_DIR/app/src" || true
+          echo "=== Apply Database Name Fix ==="
           find "$APP_DIR" -type f \( -name "*.java" -o -name "*.kt" \) -exec sed -i 's/FirebaseFirestore.getInstance()/FirebaseFirestore.getInstance(com.google.firebase.FirebaseApp.getInstance(), "ai-studio-android-43cb4208-a78b-433e-9279-138f7116a22a")/g' {} +
-          echo "Updated Firestore database name successfully."
 
       - name: Generate debug.keystore
         run: |
