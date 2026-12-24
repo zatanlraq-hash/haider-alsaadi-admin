@@ -55,15 +55,21 @@ jobs:
             echo "Copied google-services.json successfully."
           fi
 
-      - name: Debug Firestore Code
+      - name: Fix Firestore Database Name & Foojay Plugin
         run: |
           APP_DIR="${{ steps.detect.outputs.app_dir }}"
-          echo "=== Firestore getInstance ==="
-          grep -rn "Firestore" "$APP_DIR/app/src" || true
-          echo "=== Vouchers query ==="
-          grep -rn "vouchers" "$APP_DIR/app/src" || true
-          echo "=== Apply Database Name Fix ==="
+          # إزالة إضافة foojay لتجنب فشل البناء
+          sed -i '/foojay-resolver-convention/d' "$APP_DIR/settings.gradle.kts" 2>/dev/null || true
+          sed -i '/foojay-resolver-convention/d' "$APP_DIR/settings.gradle" 2>/dev/null || true
+
+          # استبدال قاعدة بيانات المستخدم بقاعدة بيانات الأدمن في جميع الملفات
+          grep -rl "ai-studio-android-c0101f19-884b-47da-aba2-7c97ca7645fc" "$APP_DIR" | xargs -r sed -i 's/ai-studio-android-c0101f19-884b-47da-aba2-7c97ca7645fc/ai-studio-android-43cb4208-a78b-433e-9279-138f7116a22a/g' || true
+
+          # حقن اسم قاعدة الأدمن إذا كان الكود يستخدم getInstance() فارغة
           find "$APP_DIR" -type f \( -name "*.java" -o -name "*.kt" \) -exec sed -i 's/FirebaseFirestore.getInstance()/FirebaseFirestore.getInstance(com.google.firebase.FirebaseApp.getInstance(), "ai-studio-android-43cb4208-a78b-433e-9279-138f7116a22a")/g' {} +
+
+          echo "=== Verify Database Name ==="
+          grep -rn "ai-studio-android-" "$APP_DIR/app/src" || true
 
       - name: Generate debug.keystore
         run: |
