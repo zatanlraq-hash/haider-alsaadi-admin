@@ -1,4 +1,4 @@
-name: Build Haider Alsaadi Admin APK
+name: Build Hala Iraq APK
 
 on:
   workflow_dispatch:
@@ -105,7 +105,7 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: haider-alsaadi-admin-apk
+          name: app-debug-apk
           path: ${{ steps.apk.outputs.apk_path }}
 
       - name: Print SHA-1 Fingerprint
