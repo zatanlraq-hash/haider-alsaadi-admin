@@ -39,7 +39,6 @@ jobs:
           rm -rf app_src
           mkdir -p app_src
           unzip -q "$ZIP_FILE" -d app_src
-          # Find directory containing build.gradle or settings.gradle
           APP_DIR=$(find app_src -maxdepth 3 \( -name "settings.gradle" -o -name "settings.gradle.kts" \) -printf '%h\n' | head -n 1)
           if [ -z "$APP_DIR" ]; then
             APP_DIR="app_src"
@@ -54,6 +53,13 @@ jobs:
             mkdir -p "$APP_DIR/app"
             cp ".github/workflows/google-services.json" "$APP_DIR/app/google-services.json"
             echo "Copied google-services.json successfully."
+          fi
+
+      - name: Generate debug.keystore
+        run: |
+          APP_DIR="${{ steps.detect.outputs.app_dir }}"
+          if [ ! -f "$APP_DIR/debug.keystore" ]; then
+            keytool -genkeypair -v -keystore "$APP_DIR/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           fi
 
       - name: Build Debug APK
